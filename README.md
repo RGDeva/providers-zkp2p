@@ -1,5 +1,7 @@
 # ZKP2P Provider Templates
 
+This repository is an independent fork of the ZKP2P provider templates. The package examples below refer to the upstream-published `@zkp2p/providers` package. To work on this fork, see [Contributing](CONTRIBUTING.md). To report a security concern, see the [security policy](SECURITY.md).
+
 This repo houses the JSON providers used in ZKP2P PeerAuth Extension and ZKP2P React Native SDK. ZKP2P is live in production at [zkp2p.xyz](https://zkp2p.xyz/). PeerAuth is a browser extension that allows you to authenticate internet data in a privacy preserving way using web proofs / zkTLS
 
 ## Package Usage (npm)
@@ -21,10 +23,10 @@ const zelle = require('@zkp2p/providers/citi/transfer_zelle.json');
 console.log(zelle.actionType);
 ```
 
-ESM (Node with import assertions):
+ESM (Node with import attributes):
 
 ```js
-import zelle from '@zkp2p/providers/citi/transfer_zelle.json' assert { type: 'json' };
+import zelle from '@zkp2p/providers/citi/transfer_zelle.json' with { type: 'json' };
 console.log(zelle.actionType);
 ```
 
@@ -36,7 +38,7 @@ const manifest = require('@zkp2p/providers/providers.json');
 for (const p of manifest.providers) console.log(p.id, p.files);
 
 // ESM
-import manifest from '@zkp2p/providers/providers.json' assert { type: 'json' };
+import manifest from '@zkp2p/providers/providers.json' with { type: 'json' };
 ```
 
 Notes:
